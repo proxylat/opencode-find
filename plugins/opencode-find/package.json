@@ -1,0 +1,15 @@
+{
+  "name": "opencode-find",
+  "version": "2.0.0",
+  "type": "module",
+  "main": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./tui": { "import": "./tui.tsx" }
+  },
+  "peerDependencies": {
+    "@opentui/core": ">=0.4",
+    "@opentui/solid": ">=0.4",
+    "solid-js": "^1.9.12"
+  }
+}

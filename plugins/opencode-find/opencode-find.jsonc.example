@@ -1,0 +1,14 @@
+{
+  // Keybind that opens find. Same syntax as tui.json keybinds.
+  // Changing this needs a TUI restart.
+  "keybind": "ctrl+f",
+
+  // Where "Export" writes:
+  //   "project"       → <project>/.opencode/chats/
+  //   relative path   → resolved under the project directory
+  //   absolute path   → used as-is
+  "exportDir": "project",
+
+  // Max matches listed in the results popup.
+  "maxHits": 200
+}
