@@ -591,9 +591,8 @@ const plugin = {
       })
     } catch {}
   },
-  // Dual entry mirroring @tarquinen/opencode-dcp@3.2.0 ({ id, setup, tui }):
-  // the v2 TUI host may invoke either `setup` or the legacy `tui` module
-  // function. Both funnel into the same implementation.
+  // Dual entry: the v2 TUI host may invoke either `setup` or the legacy `tui`
+  // module function. Both funnel into the same implementation.
   async tui(api: Ctx) {
     return (plugin as any).setup(api)
   },
