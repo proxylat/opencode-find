@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [ "${LAB_CHECK_ACTIVE:-0}" != "1" ] && command -v lab-check >/dev/null 2>&1; then
+  exec lab-check --full
+fi
+
 bash -n install.sh
-for f in plugins/opencode-find/*.ts; do
-  node --check "$f"
-done
+npm run lint
+npm run typecheck
+npm test

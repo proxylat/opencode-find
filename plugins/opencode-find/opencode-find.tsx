@@ -476,7 +476,7 @@ const plugin = {
       }
     }
 
-    const screen = (sessionID: string, query: string, hits: Hit[], records: ChatRecord[]) => {
+    const screen = (query: string, hits: Hit[], records: ChatRecord[]) => {
       const openMessage = (hit: Hit) => {
         const rec = records.find((r, i) => (r.info?.id ?? `msg-${i}`) === hit.messageID)
         api.ui.dialog.set({ size: "large", centered: true })
@@ -485,7 +485,7 @@ const plugin = {
             api={api}
             hit={hit}
             body={messageText(rec)}
-            onBack={() => screen(sessionID, query, hits, records)}
+            onBack={() => screen(query, hits, records)}
           />
         ))
       }
@@ -510,7 +510,7 @@ const plugin = {
       if (hits.length >= config.maxHits) {
         api.ui.toast.show({ variant: "warning", message: `Showing first ${config.maxHits} matches` })
       }
-      screen(sessionID, query, hits, records)
+      screen(query, hits, records)
     }
 
     const prompt = (sessionID: string) => {
