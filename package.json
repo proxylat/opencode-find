@@ -1,0 +1,18 @@
+{
+  "name": "opencode-find-repo",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "oxlint plugins/opencode-find",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test plugins/opencode-find/*.test.ts"
+  },
+  "devDependencies": {
+    "oxlint": "^1.97.0",
+    "typescript": "^7.0.2"
+  }
+}
